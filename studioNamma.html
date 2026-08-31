@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mouse Over Out</title>
+
+    <style>
+        body {
+            background-color: rgb(237, 230, 230);
+            transition: all 1.5s;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .head {
+            display: flex;
+            justify-content: space-between;
+            gap: 100px;
+        }
+
+        .head p {
+            padding-right: 100px;
+            margin-left: 30px;
+        }
+
+        .a {
+            text-align: center;
+            font-size: 150px;
+            font-weight: bolder;
+            height: 100vh;
+            width: 100%;
+            align-items: center;
+           
+        }
+
+        button {
+            border: none;
+            background-color: transparent;
+            cursor: pointer;
+        }
+
+        p {
+            margin-right: -90px;
+        }
+        video{
+            height: 250px;
+            width: 250px;
+            border-radius: 10%;
+
+        }
+        .video{
+            position: fixed;
+            
+            pointer-events: none;
+        }
+
+     
+         .box {
+    display: none;
+    font-size: 150px;
+    background-color: bisque;
+    height: 100vh;
+    width: 100%;
+    font-weight: bold;
+}
+            .container1{
+         
+        }
+         
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="head">
+            <p>STUDIO NAMMA</p>
+            <button class="darkMode">DARK MODE</button>
+        </div>
+
+        <div class="head">
+            <button class="menu">MENU</button>
+            <p>LET'S TALK</p>
+        </div>
+
+    </header>
+    <div class="box">
+    <div class="container">
+        <div class="menu-item">HOME</div>
+        <div class="menu-item">WORK</div>
+        <div class="menu-item">SERVICES</div>
+        <div class="menu-item">APPROACH</div>  
+    </div>
+    <div class="container1">
+
+        <div class="menu">STUDIO </div> 
+        <div class="menu">PLANS</div> 
+        <div class="menu">NEWS</div>
+    </div>
+    </div>
+    <div class="video">
+        <video src="video.mp4" autoplay loop></video>
+    </div>
+
+    <div class="a">
+        <p>
+            WE THINK <br>
+            CRAFT AND <br>
+            DESIGN
+        </p>
+    </div>
+
+
+    <script>
+
+        let btn = document.querySelector(".darkMode");
+        let p = document.querySelectorAll("p");
+        let menu = document.querySelector(".menu");
+        const video = document.querySelector(".video");
+       
+        const box = document.querySelector(".box");
+
+        btn.addEventListener("mouseover", () => {
+
+            btn.innerHTML = "LIGHT MODE";
+
+            document.body.style.backgroundColor = "black";
+
+            p.forEach((p) => {
+                p.style.color = "white";
+            });
+
+            btn.style.color = "white";
+            menu.style.color = "white";
+
+        });
+
+
+        btn.addEventListener("mouseout", () => {
+
+            btn.innerHTML = "DARK MODE";
+
+            document.body.style.backgroundColor = "rgb(237, 230, 230)";
+
+            p.forEach((p) => {
+                p.style.color = "black";
+            });
+
+            btn.style.color = "black";
+            menu.style.color = "black";
+
+        });
+
+
+
+        let isOpen = false;
+
+        menu.addEventListener("mouseover", () => {
+
+            if (isOpen === false) {
+                menu.innerHTML = "OPEN";
+            }
+
+        });
+
+
+        menu.addEventListener("mouseout", () => {
+
+            if (isOpen === false) {
+                menu.innerHTML = "MENU";
+            }
+
+        });
+
+
+        menu.addEventListener("click", () => {
+
+            if (isOpen === false) {
+
+                menu.innerHTML = "CLOSE";
+                isOpen = true;
+
+            } else {
+
+                menu.innerHTML = "OPEN";
+                isOpen = false;
+
+            }
+
+        });
+
+        document.addEventListener("mousemove",(e) => {
+            video.style.left = `${e.clientX}px`;
+            video.style.top = `${e.clientY}px`;
+        } );
+
+        
+
+    menu.addEventListener("click", () => {
+
+    if (isOpen === false) {
+
+        box.style.display = "flex";
+
+        menu.innerHTML = "CLOSE";
+
+        isOpen = true;
+
+    } else {
+
+        box.style.display = "none";
+
+        menu.innerHTML = "MENU";
+
+        isOpen = false;
+
+    }
+
+});
+
+    </script>
+
+</body>
+
+</html>
